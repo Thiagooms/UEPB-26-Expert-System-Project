@@ -1,0 +1,141 @@
+{
+  "rules": [
+    {
+      "id": "R001",
+      "name": "Requisito pouco claro",
+      "description": "Tasks com baixa clareza nao devem iniciar pela implementacao.",
+      "conditions": {
+        "task_clarity": "low"
+      },
+      "weight": 4,
+      "diagnosis": "O requisito ainda esta pouco claro, portanto existe risco de a IA gerar uma solucao correta sintaticamente, mas errada para o problema real.",
+      "recommendations": [
+        "Antes de implementar, use uma etapa de debate para esclarecer objetivo, entradas, saidas, restricoes e criterios de aceite."
+      ]
+    },
+    {
+      "id": "R002",
+      "name": "Contexto insuficiente",
+      "description": "Falta de contexto aumenta o risco de alucinacao e incompatibilidade com o projeto.",
+      "conditions": {
+        "project_context": "insufficient"
+      },
+      "weight": 4,
+      "diagnosis": "O contexto do projeto e insuficiente, o que aumenta a chance de respostas genericas ou incompativeis com a arquitetura existente.",
+      "recommendations": [
+        "Reuna arquivos relevantes, regras do projeto e decisoes ja tomadas antes de acionar a IA."
+      ]
+    },
+    {
+      "id": "R003",
+      "name": "Task complexa",
+      "description": "Tasks complexas exigem planejamento antes de prompt de implementacao.",
+      "conditions": {
+        "task_complexity": "high"
+      },
+      "weight": 3,
+      "diagnosis": "A complexidade declarada e alta, entao um prompt unico tende a esconder decisoes importantes e gerar divida tecnica.",
+      "recommendations": [
+        "Transforme a task em um pequeno PRD antes de pedir codigo, incluindo escopo, fora de escopo, riscos e criterios de aceite."
+      ]
+    },
+    {
+      "id": "R004",
+      "name": "Area critica",
+      "description": "Areas criticas exigem testes e revisao humana.",
+      "conditions": {
+        "affected_area": ["auth", "payment", "security", "database"]
+      },
+      "weight": 5,
+      "diagnosis": "A area afetada e sensivel, pois falhas podem comprometer dados, seguranca, pagamento ou persistencia.",
+      "recommendations": [
+        "Use IA apenas com validacao forte: testes antes ou durante a implementacao, revisao humana obrigatoria e CI antes do merge."
+      ]
+    },
+    {
+      "id": "R005",
+      "name": "Regra de negocio",
+      "description": "Mudancas em regra de negocio precisam de criterios de aceite explicitos.",
+      "conditions": {
+        "affected_area": "business_rule"
+      },
+      "weight": 3,
+      "diagnosis": "A task altera regra de negocio, entao o principal risco e implementar uma interpretacao errada do comportamento esperado.",
+      "recommendations": [
+        "Documente os criterios de aceite e exemplos de comportamento antes de gerar a implementacao."
+      ]
+    },
+    {
+      "id": "R006",
+      "name": "Ausencia de testes",
+      "description": "Sem testes, a IA pode alterar comportamento sem que o erro seja percebido.",
+      "conditions": {
+        "test_coverage": "none"
+      },
+      "weight": 3,
+      "diagnosis": "Nao existem testes cobrindo a area afetada, portanto a validacao dependeria demais da leitura manual do codigo.",
+      "recommendations": [
+        "Crie pelo menos testes de caracterizacao ou casos manuais bem definidos antes de aceitar o codigo gerado."
+      ]
+    },
+    {
+      "id": "R007",
+      "name": "Risco de regressao alto",
+      "description": "Alto risco de quebrar comportamento existente exige fluxo orientado por testes.",
+      "conditions": {
+        "regression_risk": "high"
+      },
+      "weight": 4,
+      "diagnosis": "O risco de regressao foi classificado como alto, entao a implementacao precisa provar que nao quebrou funcionalidades existentes.",
+      "recommendations": [
+        "Adote TDD ou testes de regressao antes da refatoracao e rode a suite automatizada antes do PR."
+      ]
+    },
+    {
+      "id": "R008",
+      "name": "Pouca familiaridade com o modulo",
+      "description": "Se o desenvolvedor nao domina o modulo, a IA deve ser usada primeiro para compreensao.",
+      "conditions": {
+        "module_familiarity": "no"
+      },
+      "weight": 3,
+      "diagnosis": "O desenvolvedor nao conhece bem o modulo, o que reduz a capacidade de avaliar se a resposta da IA respeita o desenho existente.",
+      "recommendations": [
+        "Use a IA primeiro para explicar o codigo e mapear dependencias; so depois avance para proposta de alteracao."
+      ]
+    },
+    {
+      "id": "R009",
+      "name": "PR grande demais",
+      "description": "Mudancas grandes dificultam revisao e aumentam divida tecnica.",
+      "conditions": {
+        "small_pr": "no"
+      },
+      "weight": 2,
+      "diagnosis": "A mudanca nao parece pequena o suficiente para um PR simples, o que dificulta revisao e feedback rapido.",
+      "recommendations": [
+        "Divida a entrega em PRs menores e independentes antes de implementar com apoio da IA."
+      ]
+    },
+    {
+      "id": "R010",
+      "name": "Fluxo simplificado permitido",
+      "description": "Quando todos os sinais sao seguros, a IA pode ser usada de forma mais direta.",
+      "conditions": {
+        "task_complexity": "simple",
+        "task_clarity": "clear",
+        "project_context": "sufficient",
+        "test_coverage": "good",
+        "regression_risk": "low",
+        "module_familiarity": "yes",
+        "small_pr": "yes",
+        "affected_area": ["ui", "backend"]
+      },
+      "weight": 0,
+      "diagnosis": "Os principais sinais indicam que a task e pequena, clara, bem contextualizada e validavel.",
+      "recommendations": [
+        "Use um prompt direto, revise a resposta, execute os testes existentes e abra um PR pequeno."
+      ]
+    }
+  ]
+}

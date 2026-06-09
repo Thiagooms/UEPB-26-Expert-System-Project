@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resultado - SE Task Advisor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="panel">
+      <div class="result-header">
+        <div>
+          <p class="eyebrow">Resultado da inferencia</p>
+          <h1>Diagnostico do workflow</h1>
+        </div>
+        <span class="risk-badge {{ risk_class }}">Risco {{ risk_level }}</span>
+      </div>
+
+      <article class="diagnosis">
+        <p>{{ diagnosis }}</p>
+        <p class="score">Pontuacao de risco: {{ score }}</p>
+      </article>
+
+      <section class="split">
+        <div>
+          <h2>Fatos informados</h2>
+          <table>
+            <tbody>
+              {{ facts_rows }}
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h2>Regras acionadas</h2>
+          <div class="rules-list">
+            {{ fired_rules }}
+          </div>
+        </div>
+      </section>
+
+      <a class="back-link" href="/">Avaliar outra task</a>
+    </section>
+  </main>
+</body>
+</html>

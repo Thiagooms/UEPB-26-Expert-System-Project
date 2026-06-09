@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SE Task Advisor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="panel">
+      <p class="eyebrow">Sistema Especialista</p>
+      <h1>Diagnostico de workflow para tasks com IA</h1>
+      <p class="lead">
+        Responda as perguntas sobre a task. O sistema aplicara regras especialistas
+        para recomendar o nivel de cuidado antes da implementacao.
+      </p>
+
+      <form class="form-grid" action="/result" method="post">
+        <label>
+          <span>Complexidade da task</span>
+          <p class="field-hint">Use simples para ajustes pequenos e bem isolados; media para mudancas com alguma dependencia; alta para fluxos maiores ou com muitas decisoes tecnicas.</p>
+          <select name="task_complexity" required>
+            <option value="simple">Simples</option>
+            <option value="medium">Media</option>
+            <option value="high">Alta</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Clareza do requisito</span>
+          <p class="field-hint">Indique se a task ja possui objetivo, comportamento esperado e criterios de aceite bem definidos.</p>
+          <select name="task_clarity" required>
+            <option value="clear">Clara</option>
+            <option value="partial">Parcial</option>
+            <option value="low">Baixa</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Contexto do projeto disponivel</span>
+          <p class="field-hint">Avalie se voce tem arquivos, padroes, regras do projeto e informacoes suficientes para orientar a IA.</p>
+          <select name="project_context" required>
+            <option value="sufficient">Suficiente</option>
+            <option value="partial">Parcial</option>
+            <option value="insufficient">Insuficiente</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Area afetada</span>
+          <p class="field-hint">Escolha a parte principal do sistema que sera modificada, priorizando a area de maior risco quando houver mais de uma.</p>
+          <select name="affected_area" required>
+            <option value="ui">Interface</option>
+            <option value="backend">Backend</option>
+            <option value="database">Banco de dados</option>
+            <option value="auth">Autenticacao</option>
+            <option value="payment">Pagamento</option>
+            <option value="security">Seguranca</option>
+            <option value="business_rule">Regra de negocio</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Existem testes cobrindo a area?</span>
+          <p class="field-hint">Informe se ja existe alguma validacao automatizada ou manual confiavel para detectar erros nessa mudanca.</p>
+          <select name="test_coverage" required>
+            <option value="good">Sim</option>
+            <option value="partial">Parcialmente</option>
+            <option value="none">Nao</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Risco de quebrar algo existente</span>
+          <p class="field-hint">Considere dependencias, codigo legado, impactos em usuarios e chance de regressao em funcionalidades ja prontas.</p>
+          <select name="regression_risk" required>
+            <option value="low">Baixo</option>
+            <option value="medium">Medio</option>
+            <option value="high">Alto</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Voce conhece bem o modulo?</span>
+          <p class="field-hint">Marque sim apenas quando voce entende o papel do modulo, suas dependencias e o motivo das principais decisoes existentes.</p>
+          <select name="module_familiarity" required>
+            <option value="yes">Sim</option>
+            <option value="partial">Parcialmente</option>
+            <option value="no">Nao</option>
+          </select>
+        </label>
+
+        <label>
+          <span>A mudanca cabe em um PR pequeno?</span>
+          <p class="field-hint">Responda sim se a alteracao pode ser revisada rapidamente, com escopo claro e sem misturar refatoracao ampla.</p>
+          <select name="small_pr" required>
+            <option value="yes">Sim</option>
+            <option value="no">Nao</option>
+          </select>
+        </label>
+
+        <button type="submit">Gerar diagnostico</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
